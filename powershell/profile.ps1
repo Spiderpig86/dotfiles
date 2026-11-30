@@ -1,21 +1,38 @@
-# Sometimes you just wanna work in PowerShell instead
+$env:PSModulePath = $env:PSModulePath + ";D:\Users\slim1\Documents\WindowsPowerShell\Modules"
 
 # Use UTF-8
 [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
 ###################################
-# oh-my-posh
+# Oh My Posh (standalone exe, replaces the old oh-my-posh v2 module + posh-git prompt)
 ###################################
 
-Import-Module posh-git
-Import-Module oh-my-posh
-Set-PoshPrompt Paradox # No longer Set-Theme https://github.com/microsoft/terminal/issues/9237
+# Custom Paradox variant that uses ANSI color names (not hex) so it follows the terminal's Dracula color scheme
+oh-my-posh init pwsh --config "D:\Users\slim1\Documents\WindowsPowerShell\paradox-dracula.omp.json" | Invoke-Expression
 
 ###################################
-# Terminal Icons
+# Terminal Icons (lazy: loaded the first time you run ls / dir)
 ###################################
 
-Import-Module -Name Terminal-Icons
+function Import-TerminalIconsOnce {
+    if (-not (Get-Module Terminal-Icons)) {
+        Import-Module Terminal-Icons -Global
+    }
+}
+
+foreach ($a in 'ls', 'dir') {
+    if (Test-Path "Alias:$a") { Remove-Item "Alias:$a" -Force }
+}
+
+function ls {
+    Import-TerminalIconsOnce
+    Get-ChildItem @args
+}
+
+function dir {
+    Import-TerminalIconsOnce
+    Get-ChildItem @args
+}
 
 ###################################
 # PSReadLine
@@ -29,7 +46,6 @@ Set-PSReadLineOption -PredictionSource History
 # Git
 ###################################
 
-# Delete conflicting aliases if desired
 If (Test-Path Alias:gc) {del alias:gc -Force}
 If (Test-Path Alias:gl) {del alias:gl -Force}
 
@@ -49,7 +65,7 @@ function gb {
     git branch $args
 }
 
-function gc {
+function gcm {
     git commit -m $args
 }
 
@@ -57,7 +73,7 @@ function gca {
     git commit --amend
 }
 
-function gl {
+function glog {
     git log
 }
 
@@ -78,58 +94,26 @@ function gst {
     git status
 }
 
-function gtree {
-    git log --graph --oneline
-}
-
 ###################################
 # Functions
 ###################################
-function find-file {
-    ls -recurse -filter "*$(name)*" -ErrorAction SilentlyContinue | foreach {
-        $path = $_.directory
-        echo "$(path)\${_}"
-    }
-}
-
-###################################
-# UNIX substitutes
-###################################
-function pwd {
-    ($Env:Path).Split(";")
-}
-
-function grep($regex, $dir) {
-    if ($dir) {
-        ls $dir | select-string $regex
-        return
-    }
-    $input | select-string $regex
-}
-
-function pkill($name) {
-    ps $name -ErrorAction SilentlyContinue | kill
-}
-
-function touch($file) {
-    "" | Out-File $file -Encoding 'utf8'
-}
-
-# Update path
-function source() {
-    $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User") 
-}
-
-# Reload profile
 function reload-profile {
     & $profile
 }
 
+function source() {
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+}
+
 # I miss using && in *nix systems
-# Usage: <command1>; aa <command2>
 function aa() {
     if($?) {
         $command = [string]::join(' ', $args[1..99])
         & $args[0] $command
     }
+}
+
+function gitta() {
+	$env:DEV=$true;
+	node 'D:\Users\slim1\Documents\Github Projects\gittr\dist\index.js' $args
 }
