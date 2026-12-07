@@ -1,4 +1,7 @@
-$env:PSModulePath = $env:PSModulePath + ";D:\Users\slim1\Documents\WindowsPowerShell\Modules"
+# Windows PowerShell 5.1 only: PowerShell 7 already searches its own Documents\PowerShell\Modules
+if ($PSVersionTable.PSEdition -eq 'Desktop') {
+    $env:PSModulePath = $env:PSModulePath + ";D:\Users\slim1\Documents\WindowsPowerShell\Modules"
+}
 
 # Use UTF-8
 [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
@@ -8,7 +11,7 @@ $env:PSModulePath = $env:PSModulePath + ";D:\Users\slim1\Documents\WindowsPowerS
 ###################################
 
 # Custom Paradox variant that uses ANSI color names (not hex) so it follows the terminal's Dracula color scheme
-oh-my-posh init pwsh --config "D:\Users\slim1\Documents\WindowsPowerShell\paradox-dracula.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config (Join-Path $PSScriptRoot 'paradox-dracula.omp.json') | Invoke-Expression
 
 ###################################
 # Terminal Icons (lazy: loaded the first time you run ls / dir)

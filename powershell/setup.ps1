@@ -12,14 +12,17 @@ Install-Module -Name Terminal-Icons -Repository PSGallery -Scope CurrentUser
 # Install PSReadLine (Autocomplete)
 Install-Module -Name PSReadLine -Scope CurrentUser -Force -SkipPublisherCheck
 
-# Copy the profile and the prompt theme into the Windows PowerShell profile folder.
+# Copy the profile and the prompt theme into both the PowerShell 7 and Windows PowerShell 5.1 profile folders.
 # paradox-dracula.omp.json uses ANSI color names, so it follows the terminal's Dracula color scheme.
-# profile.ps1 loads the theme from D:\Users\slim1\Documents\WindowsPowerShell, so adjust that path in
-# profile.ps1 if your Documents folder lives somewhere else.
-$profileDir = Split-Path $PROFILE.CurrentUserCurrentHost
-New-Item -ItemType Directory -Force $profileDir | Out-Null
-Copy-Item "$PSScriptRoot\profile.ps1" $PROFILE.CurrentUserCurrentHost -Force
-Copy-Item "$PSScriptRoot\paradox-dracula.omp.json" "$profileDir\paradox-dracula.omp.json" -Force
+# profile.ps1 loads the theme from its own folder ($PSScriptRoot), so the two files must stay side by side.
+# (PowerShell 7 ships its own PSReadLine, so the Install-Module above only matters for Windows PowerShell 5.1.)
+$documents = [Environment]::GetFolderPath('MyDocuments')
+foreach ($dir in 'PowerShell', 'WindowsPowerShell') {
+    $profileDir = Join-Path $documents $dir
+    New-Item -ItemType Directory -Force $profileDir | Out-Null
+    Copy-Item "$PSScriptRoot\profile.ps1" "$profileDir\Microsoft.PowerShell_profile.ps1" -Force
+    Copy-Item "$PSScriptRoot\paradox-dracula.omp.json" "$profileDir\paradox-dracula.omp.json" -Force
+}
 
 # Optional: posh-git, only needed for git tab-completion (adds ~0.7s to startup, so it is not imported by the profile)
 # Install-Module posh-git -Scope CurrentUser -Force
