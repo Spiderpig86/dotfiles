@@ -1,6 +1,16 @@
 // Zed settings
 {
     // Stuff I don't want
+    "vim_mode": false,
+    "show_wrap_guides": true,
+    "rounded_selection": true,
+    "selection_highlight": true,
+    "current_line_highlight": "all",
+    "reduce_motion": "off",
+    "cursor_blink": true,
+    "buffer_line_height": "comfortable",
+    "buffer_font_weight": 400.0,
+    "buffer_font_family": "CaskaydiaCove NF",
     "cli_default_open_behavior": "existing_window",
     "project_panel": {
         "dock": "left",
@@ -59,8 +69,8 @@
         "dark": "Base Charmed Icons",
     },
     "base_keymap": "VSCode",
-    "ui_font_size": 16,
-    "buffer_font_size": 15,
+    "ui_font_size": 16.0,
+    "buffer_font_size": 15.0,
     "theme": {
         "mode": "dark",
         "light": "One Light",
@@ -92,7 +102,7 @@
             "border.variant": "#15141C",
             "border": "#a394f033", // Needed for Mermaid arrows
             "title_bar.background": "#15141C",
-            // "panel.background": "#15141C", // Needed for Mermaid group display
+            // "panel.background": "#15141C",
             "panel.focused_border": "#4E466E",
             "players": [
                 {
@@ -170,10 +180,13 @@
         "Go": {
             "format_on_save": "on",
         },
+        "Python": {
+            "language_servers": ["pyrefly", "!basedpyright", "..."],
+        },
     },
 
     // Faster autocomplete menus
     "show_completions_on_input": true,
-    "show_completion_documentation": false,
+    "show_completion_documentation": true,
     "snippet_sort_order": "top",
 }
