@@ -1,6 +1,6 @@
 # Windows PowerShell 5.1 only: PowerShell 7 already searches its own Documents\PowerShell\Modules
 if ($PSVersionTable.PSEdition -eq 'Desktop') {
-    $env:PSModulePath = $env:PSModulePath + ";D:\Users\slim1\Documents\WindowsPowerShell\Modules"
+    $env:PSModulePath = $env:PSModulePath + ";" + (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'WindowsPowerShell\Modules')
 }
 
 # Use UTF-8
