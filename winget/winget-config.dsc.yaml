@@ -111,6 +111,13 @@ properties:
         id: Microsoft.WindowsTerminal
         source: winget
     - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: microsoft-powershell
+      directives:
+        description: Install Microsoft.PowerShell
+      settings:
+        id: Microsoft.PowerShell
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: jandedobbeleer-ohmyposh
       directives:
         description: Install JanDeDobbeleer.OhMyPosh

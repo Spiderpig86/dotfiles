@@ -26,7 +26,7 @@ winget configure -f https://raw.githubusercontent.com/Spiderpig86/dotfiles/maste
 |---|---|
 | Windows settings | Developer Mode, dark mode, show file extensions and hidden files, Virtual Machine Platform |
 | Dev | Git, Git LFS, Go, Yarn, Node.js LTS, uv, Docker Desktop, WSL, Zed |
-| Terminal | Windows Terminal, Oh My Posh, Fastfetch |
+| Terminal | Windows Terminal, PowerShell 7, Oh My Posh, Fastfetch |
 | Window manager / bar | GlazeWM, YASB, Windhawk |
 | Browsers | LibreWolf, Helium |
 | Apps | Obsidian, Notepad++, Claude, Notion, Spotify, 7-Zip, ScreenToGif |
